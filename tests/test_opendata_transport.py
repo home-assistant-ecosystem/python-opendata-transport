@@ -147,6 +147,17 @@ async def test_stationboard_pass_list():
 
 
 @pytest.mark.asyncio
+async def test_stationboard_datetime():
+    """Test the date and time of the departures is sent."""
+    session = DummySession(DummyResponse(200, {"stationboard": []}))
+    stationboard = OpendataTransportStationboard(
+        "Bern", session, datetime="2024-01-01 12:00"
+    )
+    await stationboard.async_get_data()
+    assert "datetime=2024-01-01+12%3A00" in session.url
+
+
+@pytest.mark.asyncio
 async def test_stationboard_keyerror():
     """Test handling of missing keys in stationboard data."""
     session = DummySession(DummyResponse(200, {}))
